@@ -24,7 +24,6 @@ import android.view.Display;
 import android.graphics.Point;
 import android.Manifest;
 import android.animation.Animator;
-import android.annotation.TargetApi;
 import android.app.ActionBar;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
@@ -56,9 +55,6 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.media.ThumbnailUtils;
-import android.nfc.NfcAdapter;
-import android.nfc.NfcAdapter.CreateBeamUrisCallback;
-import android.nfc.NfcEvent;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
@@ -248,8 +244,6 @@ public class CameraActivity extends Activity
     private FrameLayout mPreviewContentLayout;
     private boolean mPaused = true;
     private boolean mForceReleaseCamera = false;
-
-    private Uri[] mNfcPushUris = new Uri[1];
 
     private ShareActionProvider mStandardShareActionProvider;
     private Intent mStandardShareIntent;
@@ -719,32 +713,6 @@ public class CameraActivity extends Activity
         mBottomProgress.setProgress(progress);
     }
 
-    @TargetApi(Build.VERSION_CODES.JELLY_BEAN)
-    private void setupNfcBeamPush() {
-        NfcAdapter adapter = NfcAdapter.getDefaultAdapter(CameraActivity.this);
-        if (adapter == null) {
-            return;
-        }
-
-        if (!ApiHelper.HAS_SET_BEAM_PUSH_URIS) {
-            // Disable beaming
-            adapter.setNdefPushMessage(null, CameraActivity.this);
-            return;
-        }
-
-        adapter.setBeamPushUris(null, CameraActivity.this);
-        adapter.setBeamPushUrisCallback(new CreateBeamUrisCallback() {
-            @Override
-            public Uri[] createBeamUris(NfcEvent event) {
-                return mNfcPushUris;
-            }
-        }, CameraActivity.this);
-    }
-
-    private void setNfcBeamPushUri(Uri uri) {
-        mNfcPushUris[0] = uri;
-    }
-
     public LocalDataAdapter getDataAdapter() {
         return mDataAdapter;
     }
@@ -1208,7 +1176,6 @@ public class CameraActivity extends Activity
                 }
             }
             setStandardShareIntent(currentData.getContentUri(), currentData.getMimeType());
-            setNfcBeamPushUri(currentData.getContentUri());
         }
 
         boolean itemHasLocation = currentData.getLatLong() != null;
@@ -1692,8 +1659,6 @@ public class CameraActivity extends Activity
             mDataAdapter.flush();
             mFilmStripView.setDataAdapter(mDataAdapter);
         }
-
-        setupNfcBeamPush();
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         mDeveloperMenuEnabled = prefs.getBoolean(CameraSettings.KEY_DEVELOPER_MENU, false);
