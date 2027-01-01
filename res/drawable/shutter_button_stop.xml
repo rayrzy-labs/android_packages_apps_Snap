@@ -6,12 +6,11 @@
     android:viewportHeight="80">
 
     <path
-        android:fillColor="@color/shutter"
-        android:strokeWidth="1"
-        android:pathData="M 40 12.5 C 55.1878306203 12.5 67.5 24.8121693797 67.5 40 C 67.5 55.1878306203 55.1878306203 67.5 40 67.5 C 24.8121693797 67.5 12.5 55.1878306203 12.5 40 C 12.5 24.8121693797 24.8121693797 12.5 40 12.5 Z" />
+        android:strokeColor="@color/shutter"
+        android:strokeWidth="4"
+        android:pathData="M 40 3.5 a 36.5 36.5 0 1 1 0 73.0 a 36.5 36.5 0 1 1 0 -73.0 Z" />
     <path
-        android:strokeColor="@color/pano_stop"
-        android:strokeWidth="7"
-        android:pathData="M 40 3.5 C 60.1583933688 3.5 76.5 19.8416066312 76.5 40 C 76.5 60.1583933688 60.1583933688 76.5 40 76.5 C 19.8416066312 76.5 3.5 60.1583933688 3.5 40 C 3.5 19.8416066312 19.8416066312 3.5 40 3.5 Z" />
+        android:fillColor="@color/pano_stop"
+        android:pathData="M 30 26 h 20 a 4 4 0 0 1 4 4 v 20 a 4 4 0 0 1 -4 4 h -20 a 4 4 0 0 1 -4 -4 v -20 a 4 4 0 0 1 4 -4 Z" />
 
 </vector>
