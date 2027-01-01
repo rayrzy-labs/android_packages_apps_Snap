@@ -611,6 +611,7 @@ public class PostProcessor{
                     }
                 }, mHandler);
             } catch (CameraAccessException e) {
+                Log.w(TAG, "Failed to submit reprocess request", e);
             }
         }
     }

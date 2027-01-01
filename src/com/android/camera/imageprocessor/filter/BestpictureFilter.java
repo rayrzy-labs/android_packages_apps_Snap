@@ -313,6 +313,7 @@ public class BestpictureFilter implements ImageFilter {
             out.write(bytes, 0, bytes.length);
             out.close();
         } catch (Exception e) {
+            Log.w(TAG, "Failed to save burst image", e);
         }
         mSavedCount++;
         Log(imageNum+" image is saved");

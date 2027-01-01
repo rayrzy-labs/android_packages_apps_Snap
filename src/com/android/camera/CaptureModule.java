@@ -1706,10 +1706,13 @@ public class CaptureModule implements CameraModule, PhotoController,
                 mCameraDevice[id].createCaptureSession(list, captureSessionCallback, null);
             }
         } catch (CameraAccessException e) {
+            Log.w(TAG, "Failed to create capture session", e);
         } catch (IllegalStateException e) {
             Log.v(TAG, "createSession: mPaused status occur Time out waiting for surface ");
         } catch (NullPointerException e) {
+            Log.w(TAG, "Failed to create capture session", e);
         } catch (IllegalArgumentException e) {
+            Log.w(TAG, "Failed to create capture session", e);
         }
     }
 

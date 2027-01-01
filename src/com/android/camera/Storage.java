@@ -301,6 +301,7 @@ public class Storage {
                 long ret = stat.getAvailableBlocks() * (long) stat.getBlockSize();
                 return ret;
             } catch (Exception e) {
+                Log.w(TAG, "Failed to read SD card free space", e);
             }
             return UNKNOWN_SIZE;
         }

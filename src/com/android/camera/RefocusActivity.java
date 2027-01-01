@@ -221,6 +221,7 @@ public class RefocusActivity extends Activity {
                 in.close();
                 out.close();
             } catch (Exception e) {
+                Log.w(TAG, "Failed to save image", e);
             }
             Intent intent = new Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE, mUri);
             sendBroadcast(intent);
@@ -245,6 +246,7 @@ public class RefocusActivity extends Activity {
                 exif.readExif(path[0]);
                 mOrientation = Exif.getOrientation(exif);
             } catch (IOException e) {
+                Log.w(TAG, "Failed to read EXIF orientation", e);
             }
             int h = o.outHeight;
             int w = o.outWidth;

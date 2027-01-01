@@ -523,6 +523,7 @@ public class BestpictureActivity extends FragmentActivity {
                     exif.readExif(path);
                     orientation = Exif.getOrientation(exif);
                 } catch (IOException e) {
+                    Log.w(TAG, "Failed to read EXIF orientation", e);
                 }
                 int h = o.outHeight;
                 int w = o.outWidth;
@@ -628,6 +629,7 @@ public class BestpictureActivity extends FragmentActivity {
             in.close();
             out.close();
         } catch (Exception e) {
+            Log.w(TAG, "Failed to copy picture to placeholder", e);
         }
     }
 
@@ -649,6 +651,7 @@ public class BestpictureActivity extends FragmentActivity {
                 in.close();
                 out.close();
             } catch (Exception e) {
+                Log.w(TAG, "Failed to save selected picture", e);
             }
             Uri uri = Uri.fromFile(new File(outPath));
             Intent intent = new Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE, uri);

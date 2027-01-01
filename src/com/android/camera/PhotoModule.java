@@ -1501,6 +1501,7 @@ public class PhotoModule
                     out.write(jpegData, 0, jpegData.length);
                     out.close();
                 } catch (Exception e) {
+                    Log.w(TAG, "Failed to save refocus image", e);
                 }
             }
             if (!mRefocus || (mRefocus && mReceivedSnapNum == 7)) {

@@ -190,7 +190,9 @@ public class ChromaflashFilter implements ImageFilter{
                             captureSession.capture(builder.build(), callback, handler);
                         }
                     }
-                } catch(CameraAccessException e) {}
+                } catch(CameraAccessException e) {
+                    Log.w(TAG, "Failed to capture burst", e);
+                }
 
             }
         }.start();
@@ -231,12 +233,14 @@ public class ChromaflashFilter implements ImageFilter{
                     } else {
                         try{
                             captureSession.capture(captureBuilder.build(),callback,handler);
-                        } catch (CameraAccessException e){}
+                        } catch (CameraAccessException e){
+                            Log.w(TAG, "Failed to capture after AE tuning", e);
+                        }
                     }
                 }
             }, handler);
         }catch (CameraAccessException e){
-
+            Log.w(TAG, "Failed to start AE tuning", e);
         }
     }
 
